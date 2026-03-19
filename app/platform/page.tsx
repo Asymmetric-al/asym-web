@@ -203,7 +203,7 @@ export default function PlatformPage() {
         ]}
         meta={["One login", "Shared database", "Open-source foundations", "Continuous deployment"]}
       >
-        <Reveal>
+        <Reveal trigger="mount">
           <MediaStage
             sceneAlt="Bright open landscape behind the product"
             screenshotAlt="Platform view showing mission control"
