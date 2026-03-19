@@ -208,6 +208,7 @@ export default function PlatformPage() {
             sceneAlt="Bright open landscape behind the product"
             screenshotAlt="Platform view showing mission control"
             badge="Unified solution"
+            priority
             caption={
               <div className="flex flex-col gap-1">
                 <p className="font-medium text-foreground">

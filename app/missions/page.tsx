@@ -109,6 +109,7 @@ export default function MissionsPage() {
             sceneAlt="Mission landscape under an open sky"
             screenshotAlt="Mission-facing software overlay"
             badge="Why missions"
+            priority
             caption={
               <div className="flex flex-col gap-1">
                 <p className="font-medium text-foreground">
