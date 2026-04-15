@@ -1,15 +1,15 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { Scale, FileText, ArrowRight, ShieldAlert, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/reveal";
+import { createMetadata } from "@/lib/metadata";
+import type { Metadata } from "next";
+import { ArrowRight, FileText, Scale, ShieldAlert } from "lucide-react";
+import type { ReactNode } from "react";
+import { TermsTableOfContents } from "./table-of-contents";
 
 interface TermSectionProps {
   id: string;
   number: string;
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 interface TocItem {
@@ -32,6 +32,12 @@ const TOC_ITEMS: readonly TocItem[] = [
   { id: "governing-law", label: "12. Governing Law" },
   { id: "changes", label: "13. Changes" },
 ];
+
+export const metadata: Metadata = createMetadata({
+  title: "Terms of Service",
+  description: "Terms governing use of the Asymmetric.al public website.",
+  path: "/terms",
+});
 
 const DitherGrid = () => (
   <div
@@ -61,61 +67,6 @@ const TermSection = ({ id, number, title, children }: TermSectionProps) => (
   </div>
 );
 
-const TableOfContents = () => {
-  const [activeId, setActiveId] = useState<string>("");
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-20% 0px -35% 0px" }
-    );
-
-    TOC_ITEMS.forEach((item) => {
-      const element = document.getElementById(item.id);
-      if (element) observer.observe(element);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  return (
-    <nav className="space-y-1">
-      {TOC_ITEMS.map((item) => (
-        <a
-          key={item.id}
-          href={`#${item.id}`}
-          onClick={(e) => handleClick(e, item.id)}
-          className={cn(
-            "flex items-center justify-between group py-2 pr-4 border-l-[2px] transition-all duration-300",
-            activeId === item.id
-              ? "border-primary text-foreground pl-4 bg-secondary/50"
-              : "border-transparent text-muted-foreground hover:text-foreground hover:border-border pl-4"
-          )}
-        >
-          <span className="font-mono text-[10px] uppercase tracking-widest truncate">{item.label}</span>
-          {activeId === item.id && (
-            <ChevronRight size={12} className="text-primary animate-in fade-in slide-in-from-left-2 duration-300" />
-          )}
-        </a>
-      ))}
-    </nav>
-  );
-};
-
 export default function TermsPage() {
   return (
     <div className="pt-24 min-h-screen bg-background text-foreground font-sans selection:bg-foreground selection:text-background overflow-x-hidden">
@@ -135,7 +86,7 @@ export default function TermsPage() {
           <Reveal delay={100}>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <p className="text-xl text-muted-foreground font-light max-w-2xl leading-relaxed text-balance border-l border-border pl-6">
-                Please read these Terms of Service ("Terms", "Terms of Service") carefully before using the Asymmetric.al website and Mission Control platform.
+                Please read these Terms of Service (&ldquo;Terms&rdquo;, &ldquo;Terms of Service&rdquo;) carefully before using the Asymmetric.al website and Mission Control platform.
               </p>
               <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground uppercase tracking-widest bg-secondary/30 border border-border px-4 py-2 rounded-sm">
                 <FileText size={14} />
@@ -151,7 +102,7 @@ export default function TermsPage() {
               <div className="mb-6 font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
                 Table of Contents
               </div>
-              <TableOfContents />
+              <TermsTableOfContents items={TOC_ITEMS} />
 
               <div className="mt-12 pt-8 border-t border-border">
                 <div className="flex items-center gap-2 text-muted-foreground/60 mb-4">
@@ -178,7 +129,7 @@ export default function TermsPage() {
 
                 <TermSection id="description" number="02" title="Description of Service">
                   <p>
-                    Asymmetric.al provides a comprehensive operations platform ("Mission Control") for missionary sending organizations, including CRM, financial processing, website management, and communication tools.
+                    Asymmetric.al provides a comprehensive operations platform (&ldquo;Mission Control&rdquo;) for missionary sending organizations, including CRM, financial processing, website management, and communication tools.
                   </p>
                 </TermSection>
 
@@ -224,11 +175,11 @@ export default function TermsPage() {
                   <div className="space-y-8">
                     <div>
                       <h4 className="text-foreground font-bold mb-2 font-display">6.1 SaaS Subscriptions</h4>
-                      <p>Some parts of the Service are billed on a subscription basis. You will be billed in advance on a recurring and periodic basis ("Billing Cycle"). Billing cycles are set either on a monthly or annual basis. Your subscription will automatically renew at the end of each Billing Cycle unless you cancel it.</p>
+                      <p>Some parts of the Service are billed on a subscription basis. You will be billed in advance on a recurring and periodic basis (&ldquo;Billing Cycle&rdquo;). Billing cycles are set either on a monthly or annual basis. Your subscription will automatically renew at the end of each Billing Cycle unless you cancel it.</p>
                     </div>
                     <div>
                       <h4 className="text-foreground font-bold mb-2 font-display">6.2 Donations</h4>
-                      <p>Donations made through the "Give" page are processed as charitable contributions to Global Fellowship Inc., a 501(c)(3) nonprofit organization.</p>
+                      <p>Donations made through the &ldquo;Give&rdquo; page are processed as charitable contributions to Global Fellowship Inc., a 501(c)(3) nonprofit organization.</p>
                     </div>
                     <div>
                       <h4 className="text-foreground font-bold mb-2 font-display">6.3 Currency</h4>
@@ -281,7 +232,7 @@ export default function TermsPage() {
 
                 <TermSection id="disclaimer" number="11" title="Disclaimer">
                   <p>
-                    Your use of the Service is at your sole risk. The Service is provided on an "AS IS" and "AS AVAILABLE" basis. The Service is provided without warranties of any kind, whether express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, non-infringement or course of performance.
+                    Your use of the Service is at your sole risk. The Service is provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis. The Service is provided without warranties of any kind, whether express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, non-infringement or course of performance.
                   </p>
                 </TermSection>
 

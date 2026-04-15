@@ -1,7 +1,6 @@
-"use client";
-
-import { FormEvent, memo, useCallback, useMemo, useState } from "react";
+import { InquiryForm } from "@/components/site/inquiry-form";
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
   Database,
   Globe,
@@ -21,10 +20,11 @@ import {
   MessageCircle,
   Target,
   DollarSign,
-  AlertTriangle,
 } from "lucide-react";
+import { createMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/reveal";
+import { memo, type ReactNode } from "react";
 
 // ============================================================================
 // Types
@@ -32,7 +32,7 @@ import { Reveal } from "@/components/site/reveal";
 
 interface MissionTile {
   readonly title: string;
-  readonly desc: React.ReactNode;
+  readonly desc: ReactNode;
   readonly icon: LucideIcon;
   readonly meta: string;
   readonly highlight?: boolean;
@@ -466,75 +466,20 @@ const FocusCard = memo(({ item }: { item: FocusPoint }) => (
 ));
 FocusCard.displayName = "FocusCard";
 
-const DeploymentForm = memo(() => {
-  const [formState, setFormState] = useState({ org: "", name: "", email: "", message: "" });
-  const handleSubmit = useCallback((e: FormEvent) => {
-    e.preventDefault();
-    // actual submission logic can be added later
-    console.log("Form submitted", formState);
-  }, [formState]);
-
-  return (
-    <form className="space-y-0 relative group" onSubmit={handleSubmit}>
-      <div className="relative bg-card border border-border rounded-sm p-8 md:p-10 space-y-6">
-        <div className="flex items-center gap-2 mb-6 text-muted-foreground">
-          <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-          <span className="font-mono text-[10px] uppercase tracking-widest">Secure Uplink</span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <input
-            type="text"
-            placeholder="ORG NAME"
-            value={formState.org}
-            onChange={(e) => setFormState((s) => ({ ...s, org: e.target.value }))}
-            className="w-full bg-background border border-border rounded-sm px-4 py-3 text-sm font-mono uppercase tracking-wider focus:outline-none focus:border-primary/50 transition-colors"
-            aria-label="Organization Name"
-          />
-          <input
-            type="text"
-            placeholder="CONTACT NAME"
-            value={formState.name}
-            onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
-            className="w-full bg-background border border-border rounded-sm px-4 py-3 text-sm font-mono uppercase tracking-wider focus:outline-none focus:border-primary/50 transition-colors"
-            aria-label="Contact Name"
-          />
-        </div>
-        <input
-          type="email"
-          placeholder="EMAIL ADDRESS"
-          value={formState.email}
-          onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
-          className="w-full bg-background border border-border rounded-sm px-4 py-3 text-sm font-mono uppercase tracking-wider focus:outline-none focus:border-primary/50 transition-colors"
-          aria-label="Email Address"
-        />
-        <textarea
-          placeholder="TELL US ABOUT YOUR CURRENT CHALLENGES..."
-          rows={4}
-          value={formState.message}
-          onChange={(e) => setFormState((s) => ({ ...s, message: e.target.value }))}
-          className="w-full bg-background border border-border rounded-sm px-4 py-3 text-sm font-mono uppercase tracking-wider focus:outline-none focus:border-primary/50 transition-colors resize-y"
-          aria-label="Current Challenges"
-        />
-
-        <div className="pt-2">
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center gap-2 w-full h-14 bg-foreground text-background rounded-sm font-bold tracking-wide hover:bg-primary transition-colors"
-          >
-            Start the Conversation
-            <ArrowRight size={16} />
-          </button>
-        </div>
-      </div>
-    </form>
-  );
-});
-DeploymentForm.displayName = "DeploymentForm";
+function DeploymentForm() {
+  return <InquiryForm kind="waitlist" />;
+}
 
 // ============================================================================
 // Main Page Component
 // ============================================================================
+
+export const metadata: Metadata = createMetadata({
+  title: "Platform",
+  description:
+    "See how Asymmetric.al replaces the fragmented DIY stack with a coherent mission operating system built for sending agencies.",
+  path: "/platform",
+});
 
 export default function PlatformPage() {
   return (
@@ -565,7 +510,7 @@ export default function PlatformPage() {
                   Most agencies are running on a patchwork of disconnected tools. Data is siloed. Staff are exhausted. The mission slows down.
                 </p>
                 <p className="text-lg text-muted-foreground/80 max-w-2xl font-light leading-relaxed text-balance mt-4">
-                  Asymmetric.al replaces the chaos of the "DIY stack" with a single, unified operating system designed specifically for the complexities of sending Organizations.
+                  Asymmetric.al replaces the chaos of the &quot;DIY stack&quot; with a single, unified operating system designed specifically for the complexities of sending Organizations.
                 </p>
               </div>
 
@@ -593,7 +538,7 @@ export default function PlatformPage() {
                 </h2>
                 <div className="p-8 border border-destructive/20 bg-destructive/5 rounded-sm">
                   <p className="text-destructive/80 text-sm leading-relaxed italic border-l border-destructive/20 pl-4">
-                    "Our ops, mobilization, and finance teams are spending more time managing our tools than we are supporting our missionaries." — Common Agency Feedback
+                    &ldquo;Our ops, mobilization, and finance teams are spending more time managing our tools than we are supporting our missionaries.&rdquo; — Common Agency Feedback
                   </p>
                 </div>
               </div>
@@ -619,7 +564,7 @@ export default function PlatformPage() {
                 You need an option built strategically for missions.
               </h2>
               <p className="text-xl text-muted-foreground font-light leading-relaxed text-balance">
-                We aren't trying to build software for everyone. We are hyper‑focused on the unique complexities of sending agencies.
+                We aren&apos;t trying to build software for everyone. We are hyper‑focused on the unique complexities of sending agencies.
               </p>
             </Reveal>
           </div>
@@ -679,7 +624,7 @@ export default function PlatformPage() {
                 <span className="font-mono text-xs uppercase tracking-widest">Partnership Model</span>
               </div>
               <h2 className="text-5xl md:text-6xl font-display font-bold text-foreground mb-8 tracking-tighter leading-[0.9]">
-                Let's build<br />the future.
+                Let&apos;s build<br />the future.
               </h2>
               <p className="text-muted-foreground mb-12 leading-relaxed max-w-md text-balance text-lg border-l border-border pl-6">
                 We are looking for agencies who are tired of the status quo. If you are ready to modernize your operations and steward your data, we want to talk.
