@@ -118,8 +118,8 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
       trigger = "inView",
       segmentBy = "words",
       separator,
-      delay = 48,
-      duration = 0.38,
+      delay = 42,
+      duration = 0.36,
       easing = siteEaseGentle,
       threshold = 0.1,
       rootMargin = "0px",
@@ -194,13 +194,13 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
       };
 
       if (direction === "top" || direction === "bottom") {
-        base.y = direction === "top" ? -14 : 14;
+        base.y = direction === "top" ? -10 : 10;
       } else {
-        base.x = direction === "left" ? -14 : 14;
+        base.x = direction === "left" ? -10 : 10;
       }
 
       if (blur) {
-        base.filter = "blur(10px)";
+        base.filter = "blur(6px)";
       }
 
       return base;
@@ -224,7 +224,7 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
         {
           opacity: 0.7,
           [axisKey]: overshoot,
-          filter: "blur(5px)",
+          filter: "blur(3px)",
         },
         {
           opacity: 1,

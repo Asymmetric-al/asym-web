@@ -1,6 +1,7 @@
 "use client";
 
 import { siteFeatures } from "@/lib/config";
+import { useReducedMotion } from "@/lib/motion";
 import Lenis from "lenis";
 import { useEffect, type ReactNode } from "react";
 
@@ -15,14 +16,10 @@ const LENIS_OPTIONS = {
 };
 
 export function SmoothScroll({ children }: { children: ReactNode }): ReactNode {
+  const prefersReducedMotion = useReducedMotion();
+
   useEffect(() => {
-    if (!siteFeatures.smoothScroll) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) return;
+    if (!siteFeatures.smoothScroll || prefersReducedMotion) return;
 
     const lenis = new Lenis(LENIS_OPTIONS);
     let rafId = 0;
@@ -107,7 +104,7 @@ export function SmoothScroll({ children }: { children: ReactNode }): ReactNode {
       stopRaf();
       lenis.destroy();
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   return <>{children}</>;
 }

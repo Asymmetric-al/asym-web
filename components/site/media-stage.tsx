@@ -52,13 +52,13 @@ export function MediaStage({
         {...(!prefersReducedMotion
           ? {
               whileHover: {
-                y: -4,
-                scale: 1.004,
+                y: -3,
+                scale: 1.002,
               },
             }
           : {})}
         transition={getRevealTransition(prefersReducedMotion, {
-          duration: 0.34,
+          duration: 0.32,
         })}
         className="surface-hero surface-interactive relative overflow-hidden rounded-[2.35rem] p-3 sm:p-4"
       >

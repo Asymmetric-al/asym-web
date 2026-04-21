@@ -245,7 +245,7 @@ export function PlatformTabs({ items }: { items: PlatformTabItem[] }) {
                       {item.details.map((detail) => (
                         <li
                           key={detail}
-                          className="border-foreground/10 bg-background/72 text-foreground/85 hover:bg-background/92 rounded-[1.35rem] border px-4 py-3 text-sm leading-6 transition-colors duration-200"
+                          className="border-foreground/10 bg-background/72 text-foreground/85 hover:bg-background/92 rounded-[1.35rem] border px-4 py-3 text-sm leading-6 transition-[border-color,background-color,color] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                         >
                           {detail}
                         </li>

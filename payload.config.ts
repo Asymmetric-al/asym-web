@@ -21,7 +21,26 @@ const users: CollectionConfig = {
 
 export default buildConfig({
   admin: {
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
     user: users.slug,
+    components: {
+      beforeDashboard: [
+        "./components/payload-admin/dashboard-overview#DashboardOverview",
+      ],
+      beforeLogin: ["./components/payload-admin/login-intro#LoginIntro"],
+      graphics: {
+        Icon: "./components/payload-admin/admin-brand#AdminBrandIcon",
+        Logo: "./components/payload-admin/admin-brand#AdminBrandLogo",
+      },
+      header: ["./components/payload-admin/admin-header#AdminHeader"],
+      views: {
+        dashboard: {
+          Component: "./components/payload-admin/dashboard-view#DashboardView",
+        },
+      },
+    },
   },
   collections: [
     users,

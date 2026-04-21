@@ -63,6 +63,22 @@
   --space-section-marketing: clamp(3.5rem, 4.8vw, 5rem);
   --space-section-legal: clamp(2.7rem, 3.8vw, 4rem);
   --space-stack-legal-lg: clamp(1.5rem, 2.2vw, 2rem);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-productive: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-duration-instant: 0ms;
+  --motion-duration-press: 120ms;
+  --motion-duration-hover-off: 180ms;
+  --motion-duration-reveal: 320ms;
+  --motion-duration-overlay-enter: 240ms;
+  --motion-duration-overlay-exit: 160ms;
+  --motion-duration-route: 240ms;
+  --motion-distance-2xs: 2px;
+  --motion-distance-xs: 4px;
+  --motion-distance-sm: 8px;
+  --motion-distance-md: 10px;
 }
 
 .dark {
@@ -246,11 +262,12 @@ textarea {
 a,
 button {
   transition:
-    color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 220ms ease,
-    transform 180ms ease;
+    color var(--motion-duration-hover-off) var(--ease-gentle),
+    background-color var(--motion-duration-hover-off) var(--ease-gentle),
+    border-color var(--motion-duration-hover-off) var(--ease-gentle),
+    box-shadow 220ms var(--ease-gentle),
+    transform var(--motion-duration-hover-off) var(--ease-gentle),
+    opacity var(--motion-duration-hover-off) var(--ease-gentle);
 }
 
 a:focus-visible,
@@ -308,20 +325,11 @@ textarea:focus-visible {
 
 .surface-interactive {
   transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 150ms ease,
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 150ms ease;
+    transform var(--motion-duration-hover-off) var(--ease-gentle),
+    border-color var(--motion-duration-hover-off) var(--ease-gentle),
+    box-shadow var(--motion-duration-hover-off) var(--ease-gentle),
+    background-color var(--motion-duration-hover-off) var(--ease-gentle);
   transform-origin: center bottom;
-}
-
-.surface-interactive:is(:hover, :focus-within) {
-  transition-duration: 0ms;
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--ring) 24%, var(--border));
-  box-shadow:
-    0 30px 88px -54px rgb(22 33 43 / 0.36),
-    0 16px 40px -30px color-mix(in srgb, var(--glow-primary) 45%, transparent);
 }
 
 .surface-hero {
@@ -442,8 +450,62 @@ textarea:focus-visible {
   word-break: break-all;
 }
 
+@keyframes motion-pulse-dot {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.motion-pulse-dot {
+  animation: motion-pulse-dot 2.4s var(--ease-gentle) infinite;
+}
+
+::view-transition-group(root) {
+  animation-duration: var(--motion-duration-route);
+  animation-timing-function: var(--ease-gentle);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-duration-route);
+  animation-timing-function: var(--ease-gentle);
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .surface-interactive:is(:hover, :focus-within) {
+    transition-duration: var(--motion-duration-instant);
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--ring) 24%, var(--border));
+    box-shadow:
+      0 30px 88px -54px rgb(22 33 43 / 0.36),
+      0 16px 40px -30px color-mix(in srgb, var(--glow-primary) 45%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .surface-interactive:is(:hover, :focus-within) {
     transform: none;
+  }
+
+  .motion-pulse-dot,
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
   }
 }

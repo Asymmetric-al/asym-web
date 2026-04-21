@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "@/lib/motion";
+import { siteDurations, useReducedMotion } from "@/lib/motion";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
@@ -57,7 +57,7 @@ export function ReadingProgress(): ReactNode {
         className="bg-primary/50 h-full origin-left"
         style={{
           transform: `scaleX(${ratio})`,
-          transition: "transform 120ms cubic-bezier(0.22, 1, 0.36, 1)",
+          transition: `transform ${siteDurations.press}s cubic-bezier(0.22, 1, 0.36, 1)`,
         }}
       />
     </div>

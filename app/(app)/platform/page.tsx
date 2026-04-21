@@ -190,12 +190,12 @@ const FalseChoicePanel = memo(({ option }: { option: ProblemOption }) => {
   return (
     <div
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-sm border border-border bg-card transition-colors duration-500",
+        "group surface-panel surface-interactive relative flex h-full flex-col overflow-hidden rounded-[1.85rem]",
         borderColor,
       )}
     >
       <div
-        className="pointer-events-none absolute inset-0 text-border opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 text-border opacity-0 transition-opacity duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100"
         aria-hidden="true"
       >
         <div className="absolute left-0 top-0 h-2 w-2 border-l border-t border-current" />
@@ -208,7 +208,7 @@ const FalseChoicePanel = memo(({ option }: { option: ProblemOption }) => {
         <div className="mb-10 flex items-start justify-between">
           <div
             className={cn(
-              "rounded-sm border border-border bg-secondary p-3 transition-colors",
+              "rounded-[1.2rem] border border-border bg-secondary p-3 transition-[border-color,background-color,color] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
               iconColor,
             )}
           >
@@ -220,7 +220,7 @@ const FalseChoicePanel = memo(({ option }: { option: ProblemOption }) => {
         </div>
 
         <div className="mb-8">
-          <h3 className="mb-4 text-2xl font-bold tracking-tight text-foreground transition-colors group-hover:text-foreground/90">
+          <h3 className="mb-4 text-2xl font-bold tracking-tight text-foreground transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-foreground/90">
             {option.title.split(":")[1]?.trim()}
           </h3>
           <div
@@ -248,7 +248,7 @@ const FalseChoicePanel = memo(({ option }: { option: ProblemOption }) => {
                 className="group/list flex items-center gap-3 font-mono text-[11px] text-muted-foreground"
               >
                 <div className="h-1 w-1 rounded-full bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.5)]" />
-                <span className="tracking-wider transition-colors group-hover/list:text-foreground">
+                <span className="tracking-wider transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/list:text-foreground">
                   {point}
                 </span>
               </li>
@@ -262,9 +262,9 @@ const FalseChoicePanel = memo(({ option }: { option: ProblemOption }) => {
 FalseChoicePanel.displayName = "FalseChoicePanel";
 
 const SurfacePanel = memo(({ item }: { item: SurfaceCard }) => (
-  <div className="group relative flex h-full flex-col overflow-hidden rounded-sm border border-border bg-card transition-colors duration-300 hover:border-foreground/20">
+  <div className="group surface-panel surface-interactive relative flex h-full flex-col overflow-hidden rounded-[1.85rem]">
     <div className="flex items-start justify-between border-b border-border bg-card p-8">
-      <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-border bg-secondary text-muted-foreground transition-colors group-hover:border-foreground/30 group-hover:text-foreground">
+      <div className="flex h-10 w-10 items-center justify-center rounded-[1rem] border border-border bg-secondary text-muted-foreground transition-[border-color,background-color,color] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-foreground/30 group-hover:text-foreground">
         <item.icon size={20} strokeWidth={1.5} />
       </div>
       <span className="mt-2 font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
@@ -272,7 +272,7 @@ const SurfacePanel = memo(({ item }: { item: SurfaceCard }) => (
       </span>
     </div>
     <div className="p-8">
-      <h3 className="mb-4 text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+      <h3 className="mb-4 text-xl font-bold tracking-tight text-foreground transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-primary">
         {item.title}
       </h3>
       <p className="text-balance text-sm font-light leading-relaxed text-muted-foreground">
@@ -311,7 +311,7 @@ export default function PlatformPage() {
           <Reveal>
             <div className="max-w-4xl">
               <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground backdrop-blur-md">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
+                <span className="motion-pulse-dot h-1.5 w-1.5 rounded-full bg-success" />
                 <span>MISSION-BUILT SYSTEM</span>
               </div>
 
@@ -331,13 +331,14 @@ export default function PlatformPage() {
               <div className="flex flex-wrap gap-4">
                 <Link
                   href="/waitlist"
-                  className="inline-flex items-center justify-center rounded-sm bg-foreground px-6 py-3 font-medium text-background transition-colors hover:bg-primary"
+                  className="inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 font-medium text-background transition-[background-color,color,box-shadow,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary active:scale-[0.988]"
                 >
                   Join the Waitlist
                 </Link>
                 <Link
                   href="#portal-walkthrough"
-                  className="inline-flex items-center justify-center rounded-sm border border-border px-6 py-3 font-medium transition-colors hover:bg-secondary"
+                  data-no-route-transition
+                  className="inline-flex items-center justify-center rounded-full border border-border px-6 py-3 font-medium transition-[border-color,background-color,color,box-shadow,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-secondary active:scale-[0.988]"
                 >
                   See the Donor and Missionary Portal Walkthrough
                 </Link>
@@ -478,10 +479,10 @@ export default function PlatformPage() {
                 <div className="flex items-start lg:justify-end">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/8 px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-white/12"
+                    className="group inline-flex items-center justify-center rounded-full border border-white/20 bg-white/8 px-6 py-3 font-medium text-primary-foreground transition-[border-color,background-color,color,box-shadow,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/12 active:scale-[0.988]"
                   >
                     Talk with us about managed support
-                    <ArrowRight className="ml-2 size-4" />
+                    <ArrowRight className="ml-2 size-4 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </div>
@@ -508,26 +509,26 @@ export default function PlatformPage() {
               </p>
               <ul className="space-y-6 font-mono text-xs uppercase tracking-widest text-muted-foreground">
                 <li className="group flex items-center gap-4">
-                  <div className="rounded-full border border-border p-1 transition-colors group-hover:border-primary/50">
-                    <div className="h-1.5 w-1.5 rounded-full bg-foreground transition-colors group-hover:bg-primary" />
+                  <div className="rounded-full border border-border p-1 transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-primary/50">
+                    <div className="h-1.5 w-1.5 rounded-full bg-foreground transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-primary" />
                   </div>
                   Early access updates
                 </li>
                 <li className="group flex items-center gap-4">
-                  <div className="rounded-full border border-border p-1 transition-colors group-hover:border-primary/50">
-                    <div className="h-1.5 w-1.5 rounded-full bg-foreground transition-colors group-hover:bg-primary" />
+                  <div className="rounded-full border border-border p-1 transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-primary/50">
+                    <div className="h-1.5 w-1.5 rounded-full bg-foreground transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-primary" />
                   </div>
                   Product walkthrough invitations
                 </li>
                 <li className="group flex items-center gap-4">
-                  <div className="rounded-full border border-border p-1 transition-colors group-hover:border-primary/50">
-                    <div className="h-1.5 w-1.5 rounded-full bg-foreground transition-colors group-hover:bg-primary" />
+                  <div className="rounded-full border border-border p-1 transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-primary/50">
+                    <div className="h-1.5 w-1.5 rounded-full bg-foreground transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-primary" />
                   </div>
                   Qualified rollout conversations
                 </li>
                 <li className="group flex items-center gap-4">
-                  <div className="rounded-full border border-border p-1 transition-colors group-hover:border-primary/50">
-                    <div className="h-1.5 w-1.5 rounded-full bg-foreground transition-colors group-hover:bg-primary" />
+                  <div className="rounded-full border border-border p-1 transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-primary/50">
+                    <div className="h-1.5 w-1.5 rounded-full bg-foreground transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-primary" />
                   </div>
                   Optional managed-support interest
                 </li>

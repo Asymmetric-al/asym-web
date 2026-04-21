@@ -207,12 +207,12 @@ export default function ManifestoPage() {
             <div className="mb-20">
               <Link
                 href="/statement-of-faith"
-                className="inline-flex items-center gap-3 rounded-sm border border-border bg-card px-6 py-3 text-xs font-mono uppercase tracking-widest text-muted-foreground transition-all hover:border-foreground hover:text-foreground group"
+                className="group inline-flex items-center gap-3 rounded-sm border border-border bg-card px-6 py-3 text-xs font-mono uppercase tracking-widest text-muted-foreground transition-[border-color,background-color,color,transform,box-shadow] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground hover:text-foreground"
               >
                 See our Statement of Faith{" "}
                 <ArrowRight
                   size={14}
-                  className="transition-transform group-hover:translate-x-1"
+                  className="transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
                 />
               </Link>
             </div>

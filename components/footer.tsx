@@ -92,7 +92,7 @@ export function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-foreground/84 hover:text-foreground inline-flex items-center text-sm transition-[color,transform] duration-200 hover:translate-x-1"
+                        className="text-foreground/84 hover:text-foreground inline-flex items-center text-sm transition-[color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1"
                       >
                         {link.label}
                       </Link>
@@ -114,7 +114,7 @@ export function Footer() {
               <div className="flex items-center gap-3">
                 <Link
                   href={`mailto:${siteConfig.email}`}
-                  className="link-resilient text-foreground hover:text-primary font-mono text-[0.72rem] tracking-[0.2em] uppercase transition-colors sm:text-right"
+                  className="link-resilient text-foreground hover:text-primary font-mono text-[0.72rem] tracking-[0.2em] uppercase transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-right"
                 >
                   {siteConfig.email}
                 </Link>
@@ -122,7 +122,7 @@ export function Footer() {
                   href="https://github.com/Asymmetric-al"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-foreground/80 hover:text-primary transition-colors"
+                  className="text-foreground/80 hover:text-primary transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                   aria-label="GitHub"
                 >
                   <Github className="size-[1.1rem]" />
