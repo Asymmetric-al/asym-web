@@ -1,5 +1,6 @@
 "use client";
 
+import { clearPendingHashScroll, PENDING_HASH_SCROLL_KEY } from "@/lib/scroll";
 import { useReducedMotion } from "@/lib/motion";
 import { useRouter } from "next/navigation";
 import { startTransition, useEffect } from "react";
@@ -61,9 +62,39 @@ export function RouteTransitionManager() {
 
       event.preventDefault();
 
+      const shouldPreserveHashScroll =
+        Boolean(url.hash) && !prefersReducedMotion;
+
+      if (shouldPreserveHashScroll) {
+        event.stopPropagation();
+      }
+
       const navigate = () => {
         startTransition(() => {
-          router.push(`${url.pathname}${url.search}${url.hash}`);
+          clearPendingHashScroll();
+
+          if (shouldPreserveHashScroll) {
+            try {
+              window.sessionStorage.setItem(
+                PENDING_HASH_SCROLL_KEY,
+                JSON.stringify({
+                  hash: url.hash,
+                  path: `${url.pathname}${url.search}`,
+                })
+              );
+            } catch {
+              // Ignore storage errors and fall back to the default route behavior.
+            }
+          }
+
+          router.push(
+            shouldPreserveHashScroll
+              ? `${url.pathname}${url.search}`
+              : `${url.pathname}${url.search}${url.hash}`,
+            {
+              scroll: !shouldPreserveHashScroll,
+            }
+          );
         });
       };
 

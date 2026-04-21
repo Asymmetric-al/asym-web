@@ -198,17 +198,27 @@ export default function JoinPage() {
                     </div>
                   </CardHeader>
                   <CardContent className="text-muted-foreground text-sm leading-7">
-                    <p>{pathway.description}</p>
-                    <div className="mt-6 border-t border-border pt-4">
-                      <Link
-                        href={pathway.link}
-                        target={!pathway.internal && pathway.link.startsWith("http") ? "_blank" : undefined}
-                        rel={!pathway.internal && pathway.link.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground transition-colors hover:text-primary"
-                      >
-                        {pathway.action}
-                        <ArrowRight className="size-3" />
-                      </Link>
+                      <p>{pathway.description}</p>
+                      <div className="mt-6 border-t border-border pt-4">
+                        {pathway.internal ? (
+                          <a
+                            href={pathway.link}
+                            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground transition-colors hover:text-primary"
+                          >
+                            {pathway.action}
+                            <ArrowRight className="size-3" />
+                          </a>
+                        ) : (
+                          <Link
+                            href={pathway.link}
+                          target={pathway.link.startsWith("http") ? "_blank" : undefined}
+                          rel={pathway.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground transition-colors hover:text-primary"
+                        >
+                          {pathway.action}
+                          <ArrowRight className="size-3" />
+                        </Link>
+                      )}
                     </div>
                   </CardContent>
                 </Card>

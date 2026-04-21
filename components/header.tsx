@@ -14,17 +14,15 @@ import {
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { navigationLinks, siteConfig, supportLinks } from "@/lib/config";
-import {
-  siteDurations,
-  siteEaseGentle,
-  useReducedMotion,
-} from "@/lib/motion";
+import { getDocumentScrollTop, HEADER_SCROLLED_THRESHOLD } from "@/lib/scroll";
+import { siteDurations, siteEaseGentle, useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useLenis } from "lenis/react";
 import { Menu, MoveRight, X } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SiteLogoMark } from "@/components/site/site-logo-mark";
 
 const pageLinks = [...navigationLinks, ...supportLinks];
@@ -52,24 +50,47 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const updateScrolled = useCallback((scrollTop: number) => {
+    setScrolled(scrollTop > HEADER_SCROLLED_THRESHOLD);
+  }, []);
+  const lenis = useLenis(
+    (instance) => {
+      if (prefersReducedMotion) return;
+      updateScrolled(instance.scroll);
+    },
+    [prefersReducedMotion]
+  );
 
   useEffect(() => {
+    if (!prefersReducedMotion) {
+      const initRaf = requestAnimationFrame(() => {
+        updateScrolled(lenis?.scroll ?? getDocumentScrollTop());
+      });
+
+      return () => {
+        cancelAnimationFrame(initRaf);
+      };
+    }
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 18);
+      updateScrolled(getDocumentScrollTop());
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [lenis, prefersReducedMotion, updateScrolled]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 pt-4 sm:pt-5">
+    <header
+      data-scroll-state={scrolled ? "scrolled" : "top"}
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 pt-4 sm:pt-5"
+    >
       <motion.div
-        initial={
-          prefersReducedMotion ? false : { opacity: 0, y: -12 }
-        }
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={
           prefersReducedMotion

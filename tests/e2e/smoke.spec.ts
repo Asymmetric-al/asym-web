@@ -1,36 +1,5 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
-
-async function activate(locator: Locator, projectName: string) {
-  if (projectName.startsWith("mobile")) {
-    await locator.tap();
-    return;
-  }
-
-  if (projectName === "webkit") {
-    await locator.evaluate((element: HTMLElement) => element.click());
-    return;
-  }
-
-  await locator.click();
-}
-
-async function waitForUi(page: Page) {
-  try {
-    await expect
-      .poll(
-        () =>
-          page.evaluate(() =>
-            document.documentElement.getAttribute("data-ui-ready")
-          ),
-        { timeout: 5_000 }
-      )
-      .toBe("true");
-    return;
-  } catch {
-    await page.waitForLoadState("load");
-    await page.waitForTimeout(250);
-  }
-}
+import { expect, test } from "@playwright/test";
+import { activate, waitForUi } from "./support/ui";
 
 test.describe("marketing site smoke tests", () => {
   test.describe.configure({ timeout: 60_000 });
@@ -39,74 +8,24 @@ test.describe("marketing site smoke tests", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
   });
 
-  test("skip link moves focus into the main content landmark", async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(
-      browserName === "webkit",
-      "WebKit requires OS-level full keyboard access before Tab will focus links."
-    );
-
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-
-    await page.keyboard.press("Tab");
-    await expect(
-      page.getByRole("link", { name: /skip to main content/i })
-    ).toBeFocused();
-
-    await page.keyboard.press("Enter");
-    await expect(page.locator("#main-content")).toBeFocused();
-  });
-
-  test("mobile navigation opens and routes to platform", async ({
-    page,
-  }) => {
-    const projectName = test.info().project.name;
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    await waitForUi(page);
-
-    const menuTrigger = page.getByRole("button", { name: /open menu/i });
-    const mobileMenu = page.getByRole("dialog").last();
-    await expect(async () => {
-      await expect(menuTrigger).toBeVisible();
-      await activate(menuTrigger, projectName);
-      await expect(mobileMenu).toBeVisible({ timeout: 10_000 });
-      await expect(
-        mobileMenu.getByRole("heading", {
-          level: 2,
-          name: /mission operating system/i,
-        })
-      ).toBeVisible({ timeout: 10_000 });
-    }).toPass({ timeout: 12_000 });
-
-    await mobileMenu.getByRole("link", { name: /^Platform$/i }).click();
-    await expect(page).toHaveURL(/\/platform$/);
-    await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: /One mission-built system instead of a pile of tools\./i,
-      })
-    ).toBeVisible();
-  });
-
   test("theme toggle applies dark mode", async ({ page }) => {
     const projectName = test.info().project.name;
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await waitForUi(page);
 
     const themeToggle = page
-      .getByRole("button", { name: /change color theme/i })
+      .locator('button[aria-label="Change color theme"]:visible')
       .first();
 
-    await expect(async () => {
-      await expect(themeToggle).toBeVisible();
-      await activate(themeToggle, projectName);
-      await expect(page.getByRole("menuitem", { name: /dark/i })).toBeVisible();
-    }).toPass({ timeout: 6_000 });
-    await expect(page.getByRole("menuitem", { name: /dark/i })).toBeVisible();
-    await page.getByRole("menuitem", { name: /dark/i }).click();
+    await expect(themeToggle).toBeVisible();
+    await activate(themeToggle, projectName);
+    await expect(themeToggle).toHaveAttribute("aria-expanded", "true");
+
+    const menu = page
+      .locator('[data-slot="dropdown-menu-content"]:visible')
+      .first();
+    await expect(menu).toBeVisible();
+    await menu.getByRole("menuitem", { name: /^Dark$/i }).click();
 
     await expect(page.locator("html")).toHaveClass(/dark/);
   });
@@ -116,16 +35,18 @@ test.describe("marketing site smoke tests", () => {
     await page.goto("/platform", { waitUntil: "domcontentloaded" });
     await waitForUi(page);
 
-    const mobilizeTab = page.getByRole("tab", { name: /Mobilize/i });
+    const tabsList = page.getByRole("tablist", {
+      name: /mission control modules/i,
+    });
+    const mobilizeTab = tabsList.getByRole("tab", { name: /Mobilize/i });
     const mobilizePanel = page.getByRole("tabpanel", { name: /Mobilize/i });
-    await expect(async () => {
-      await expect(mobilizeTab).toBeVisible();
-      await activate(mobilizeTab, projectName);
-      await expect(mobilizePanel).toContainText(
-        /Visual workflow orchestration for candidates, onboarding, and deployment using Zapier's ecosystem without spaghetti logic\./i,
-        { timeout: 10_000 }
-      );
-    }).toPass({ timeout: 12_000 });
+
+    await expect(tabsList).toHaveAttribute("data-pretext-ready", "true");
+    await mobilizeTab.scrollIntoViewIfNeeded();
+    await activate(mobilizeTab, projectName);
+
+    await expect(mobilizeTab).toHaveAttribute("aria-selected", "true");
+    await expect(mobilizePanel).toBeVisible();
     await expect(mobilizePanel).toContainText(
       /Visual workflow orchestration for candidates, onboarding, and deployment using Zapier's ecosystem without spaghetti logic\./i
     );
@@ -168,7 +89,10 @@ test.describe("marketing site smoke tests", () => {
 
     const triggers = tabsList.locator('[role="tab"]');
     expect(await triggers.count()).toBeGreaterThan(1);
-    await expect(triggers.first()).toHaveAttribute("data-pretext-ready", "true");
+    await expect(triggers.first()).toHaveAttribute(
+      "data-pretext-ready",
+      "true"
+    );
 
     const triggerMeasurements = await triggers.evaluateAll((elements) =>
       elements.map((element) => {
@@ -188,12 +112,12 @@ test.describe("marketing site smoke tests", () => {
       })
     );
 
-    expect(new Set(triggerMeasurements.map((item) => item.renderedHeight)).size).toBe(
-      1
-    );
-    expect(new Set(triggerMeasurements.map((item) => item.variableHeight)).size).toBe(
-      1
-    );
+    expect(
+      new Set(triggerMeasurements.map((item) => item.renderedHeight)).size
+    ).toBe(1);
+    expect(
+      new Set(triggerMeasurements.map((item) => item.variableHeight)).size
+    ).toBe(1);
     expect(triggerMeasurements[0]?.minHeight).toBeGreaterThanOrEqual(144);
     expect(triggerMeasurements[0]?.variableHeight).toBeGreaterThanOrEqual(144);
     expect(triggerMeasurements[0]?.renderedHeight).toBeGreaterThanOrEqual(144);
@@ -202,7 +126,8 @@ test.describe("marketing site smoke tests", () => {
       (pathname) => !ignoredLocal404Paths.has(pathname)
     );
     const unexpectedConsoleErrors = consoleErrors.filter(
-      (message) => message !== genericResourceLoadError || unexpected404s.length > 0
+      (message) =>
+        message !== genericResourceLoadError || unexpected404s.length > 0
     );
 
     expect(unexpected404s).toEqual([]);
@@ -218,15 +143,17 @@ test.describe("marketing site smoke tests", () => {
     const trigger = page.getByRole("button", {
       name: /Can I give via check or DAF\?/i,
     });
-    await expect(async () => {
-      await expect(trigger).toBeVisible();
-      await activate(trigger, projectName);
-      await expect(
-        page.getByText(/donor-advised fund coordination\./i)
-      ).toBeVisible();
-    }).toPass({ timeout: 6_000 });
 
-    await expect(page.getByText(/donor-advised fund coordination\./i)).toBeVisible();
+    await trigger.scrollIntoViewIfNeeded();
+    await activate(trigger, projectName);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+    const answer = trigger
+      .locator('xpath=ancestor::*[@data-slot="accordion-item"][1]')
+      .locator('[data-slot="accordion-content"]');
+
+    await expect(answer).toBeVisible();
+    await expect(answer).toContainText(/info@asymmetric\.al/i);
   });
 
   test("missing routes land on the custom not-found page", async ({ page }) => {
@@ -243,26 +170,13 @@ test.describe("marketing site smoke tests", () => {
     ).toBeVisible();
   });
 
-  test("layout bootstraps analytics and speed insights", async ({ page }) => {
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-
-    await expect
-      .poll(async () =>
-        page.evaluate(() => ({
-          analytics: typeof window.va,
-          speedInsights: typeof window.si,
-        }))
-      )
-      .toEqual({
-        analytics: "function",
-        speedInsights: "function",
-      });
-  });
-
   test("route errors render the boundary and enqueue telemetry", async ({
     page,
   }) => {
-    await page.goto("/qa/error?trigger=1", { waitUntil: "domcontentloaded" });
+    await page.goto("/qa/error", { waitUntil: "domcontentloaded" });
+    await waitForUi(page);
+
+    await page.getByRole("button", { name: /Trigger route error/i }).click();
 
     await expect(
       page.getByRole("heading", {

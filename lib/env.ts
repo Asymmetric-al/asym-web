@@ -6,6 +6,15 @@
  * See .env.example for the full list of required variables.
  */
 
+const PRODUCTION_SITE_URL = "https://asymmetric.al";
+const LOCAL_SITE_URL = "http://localhost:3000";
+
+function getDefaultSiteUrl(): string {
+  return process.env.NODE_ENV === "production"
+    ? PRODUCTION_SITE_URL
+    : LOCAL_SITE_URL;
+}
+
 function require(key: string): string {
   const value = process.env[key];
   if (!value) {
@@ -32,8 +41,7 @@ export function validateEnv(): void {
 
 /** Typed, safe access to env vars — no throwing, use in server components. */
 export const env = {
-  NEXT_PUBLIC_SITE_URL:
-    process.env["NEXT_PUBLIC_SITE_URL"] ?? "https://asymmetric.al",
+  NEXT_PUBLIC_SITE_URL: process.env["NEXT_PUBLIC_SITE_URL"] ?? getDefaultSiteUrl(),
   DATABASE_URI: process.env["DATABASE_URI"] ?? "",
   PAYLOAD_SECRET: process.env["PAYLOAD_SECRET"] ?? "",
   RESEND_API_KEY: process.env["RESEND_API_KEY"] ?? "",

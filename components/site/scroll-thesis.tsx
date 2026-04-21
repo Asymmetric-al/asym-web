@@ -3,7 +3,14 @@
 import { siteRevealScale, useReducedMotion } from "@/lib/motion";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLenis } from "lenis/react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 const easeWord = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -39,6 +46,28 @@ export function ScrollThesis({
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const words = text.split(" ");
+  const updateScrollProgress = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const rect = container.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+    const startOffset = windowHeight * 0.86;
+    const endOffset = windowHeight * 0.26;
+    const progress = Math.min(
+      1,
+      Math.max(0, (startOffset - rect.top) / (startOffset - endOffset))
+    );
+
+    setScrollProgress(progress);
+  }, []);
+  const lenis = useLenis(
+    () => {
+      if (prefersReducedMotion) return;
+      updateScrollProgress();
+    },
+    [prefersReducedMotion]
+  );
 
   const liteWordMotion =
     narrowLayout && !prefersReducedMotion ? true : false;
@@ -46,35 +75,34 @@ export function ScrollThesis({
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    const container = containerRef.current;
-    if (!container) return;
+    const initRaf = requestAnimationFrame(() => {
+      updateScrollProgress();
+    });
+
+    if (lenis) {
+      return () => {
+        cancelAnimationFrame(initRaf);
+      };
+    }
 
     let ticking = false;
-
     const handleScroll = () => {
       if (ticking) return;
       ticking = true;
 
       requestAnimationFrame(() => {
-        const rect = container.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
-        const startOffset = windowHeight * 0.86;
-        const endOffset = windowHeight * 0.26;
-        const progress = Math.min(
-          1,
-          Math.max(0, (startOffset - rect.top) / (startOffset - endOffset))
-        );
-
-        setScrollProgress(progress);
+        updateScrollProgress();
         ticking = false;
       });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [prefersReducedMotion]);
+    return () => {
+      cancelAnimationFrame(initRaf);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [lenis, prefersReducedMotion, updateScrollProgress]);
 
   const activeProgress = prefersReducedMotion ? 1 : scrollProgress;
 

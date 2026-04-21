@@ -517,9 +517,13 @@ The design reads as **deliberately airy**. This is not accidental padding — it
 
 ### Scroll Behavior
 
-- Smooth scroll via Lenis (`duration: 0.88`, exponential-style `easing` in `smooth-scroll.tsx`)
-- `scroll-padding-top: 7rem` on `html` to account for the fixed floating nav
-- `SmoothScroll` respects `prefers-reduced-motion` — if reduced motion is preferred, Lenis is not initialized
+- Smooth scroll is provided by the official `lenis/react` root integration in `components/smooth-scroll.tsx`
+- Lenis runs with `autoRaf: true`, `duration: 0.88`, the default exponential-style easing, `smoothWheel: true`, `wheelMultiplier: 0.9`, and `stopInertiaOnNavigate: true`
+- `html` uses the shared `--scroll-offset-nav` token for `scroll-padding-top`; every Lenis `scrollTo` offset reads from that same token
+- Ordinary same-path hash links use Lenis `anchors`; cross-route hashes are handed off through the Next route transition bridge and completed with `lenis.scrollTo()` after the route settles
+- Links marked `data-scroll-focus-target` are the explicit accessibility contract for same-page anchors that must restore focus after the smooth scroll completes
+- Nested scroll surfaces should opt out with `data-lenis-prevent` instead of enabling Lenis `allowNestedScroll` globally
+- `SmoothScroll` respects `prefers-reduced-motion` — if reduced motion is preferred, Lenis is not initialized and the site falls back to native browser scrolling
 - Long-form marketing routes (`/manifesto`, `/platform`, `/specs`, `/missions`, `/join`, `/give`): thin fixed `ReadingProgress` bar (`bg-primary/50`, transform `scaleX`) — hidden when reduced motion is preferred
 - **Scroll thesis** block: on narrow viewports (`max-width: 767px`), word emphasis uses **opacity only** (no blur/scale) to limit scroll-linked cost
 

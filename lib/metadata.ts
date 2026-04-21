@@ -1,16 +1,17 @@
 import { siteConfig } from "@/lib/config";
+import { env } from "@/lib/env";
 import type { Metadata } from "next";
 
 export const siteMetadata = {
   name: siteConfig.name,
   description: siteConfig.description,
-  url: siteConfig.url,
+  url: env.NEXT_PUBLIC_SITE_URL,
   ogImage: "/opengraph-image",
   creator: siteConfig.name,
   authors: [
     {
       name: siteConfig.name,
-      url: siteConfig.url,
+      url: env.NEXT_PUBLIC_SITE_URL,
     },
   ],
   keywords: [

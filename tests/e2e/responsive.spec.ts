@@ -6,6 +6,7 @@ import {
   routeSanityViewports,
   type ViewportFixture,
 } from "../fixtures/viewports";
+import { waitForUi } from "./support/ui";
 
 const genericResourceLoadError =
   "Failed to load resource: the server responded with a status of 404 (Not Found)";
@@ -72,24 +73,6 @@ function createBrowserIssueTracker(page: Page) {
       ).toEqual([]);
     },
   };
-}
-
-async function waitForUi(page: Page) {
-  try {
-    await expect
-      .poll(
-        () =>
-          page.evaluate(() =>
-            document.documentElement.getAttribute("data-ui-ready")
-          ),
-        { timeout: 5_000 }
-      )
-      .toBe("true");
-    return;
-  } catch {
-    await page.waitForLoadState("load");
-    await page.waitForTimeout(250);
-  }
 }
 
 async function setViewport(page: Page, viewport: ViewportFixture) {

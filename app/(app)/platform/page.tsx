@@ -335,13 +335,12 @@ export default function PlatformPage() {
                 >
                   Join the Waitlist
                 </Link>
-                <Link
+                <a
                   href="#portal-walkthrough"
-                  data-no-route-transition
                   className="inline-flex items-center justify-center rounded-full border border-border px-6 py-3 font-medium transition-[border-color,background-color,color,box-shadow,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-secondary active:scale-[0.988]"
                 >
                   See the Donor and Missionary Portal Walkthrough
-                </Link>
+                </a>
               </div>
             </div>
           </Reveal>
