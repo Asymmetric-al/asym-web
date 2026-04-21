@@ -154,9 +154,9 @@ All buttons use `rounded-full` (fully pill-shaped). This is a defining trait of 
 
 **Base styles (all variants):**
 - Pill shape: `rounded-full`
-- Transitions: `color, background-color, border-color, box-shadow, transform` at `200ms ease-out`
+- Transitions: `color, background-color, border-color, box-shadow, transform` at `180ms` with a custom cubic easing `cubic-bezier(0.22, 1, 0.36, 1)`; never use `transition-all`
 - Focus: `focus-visible:ring-[3px] focus-visible:ring-ring/45` with `focus-visible:border-ring`
-- Active: `active:scale-[0.985]` — a micro-press tactile confirmation
+- Active: `active:scale-[0.988]` — a micro-press tactile confirmation that compresses without feeling mushy
 - Disabled: `disabled:opacity-50 disabled:pointer-events-none`
 - Icon placement: `data-icon="inline-end"` or `data-icon="inline-start"` adjusts padding for icon-containing buttons
 
@@ -292,7 +292,7 @@ The header is a **fixed floating pill** — it does not span the full width. It 
 - Hover: `hover:border-foreground/14` — slightly more visible border
 - Focus: `focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/45 focus-visible:bg-background` — ring focus + opaque background
 - Placeholder: `placeholder:text-muted-foreground/90`
-- Transitions: `border-color, box-shadow, background-color` at `200ms`
+- Transitions: `border-color, box-shadow, background-color` at `180ms` with the shared gentle cubic easing
 
 **Textarea:**
 - Styled consistently with input but with `rounded-2xl` (not full pill) for multi-line content
@@ -352,7 +352,7 @@ The `MediaStage` consists of two overlapping elements:
 - `surface-panel rounded-[2rem] p-4 sm:p-5`
 - Screenshot image: `rounded-[1.45rem] border border-foreground/10 shadow-[0_18px_45px_-28px_rgba(22,33,43,0.55)]`
 - Caption area: `rounded-[1.5rem] bg-secondary/56 px-4 py-3 text-sm`
-- **Floating animation:** Gently bobs `y: [0, -10, 0]` over a 9-second cycle (`ease: "easeInOut"`, `repeat: Infinity`, `repeatType: "mirror"`)
+- **Floating animation:** Gently bobs `y: [0, -10, 0]` over an `8.6s` mirrored cycle using the stronger in-out curve `cubic-bezier(0.77, 0, 0.175, 1)`; reserved for occasional hero media only
 
 ---
 
@@ -517,11 +517,23 @@ The design reads as **deliberately airy**. This is not accidental padding — it
 
 ### Scroll Behavior
 
-- Smooth scroll via Lenis (`duration: 0.88`, exponential-style `easing` in `smooth-scroll.tsx`)
-- `scroll-padding-top: 7rem` on `html` to account for the fixed floating nav
-- `SmoothScroll` respects `prefers-reduced-motion` — if reduced motion is preferred, Lenis is not initialized
+- Smooth scroll is provided by the official `lenis/react` root integration in `components/smooth-scroll.tsx`
+- Lenis runs with `autoRaf: true`, `duration: 0.88`, the default exponential-style easing, `smoothWheel: true`, `wheelMultiplier: 0.9`, and `stopInertiaOnNavigate: true`
+- `html` uses the shared `--scroll-offset-nav` token for `scroll-padding-top`; every Lenis `scrollTo` offset reads from that same token
+- Ordinary same-path hash links use Lenis `anchors`; cross-route hashes are handed off through the Next route transition bridge and completed with `lenis.scrollTo()` after the route settles
+- Links marked `data-scroll-focus-target` are the explicit accessibility contract for same-page anchors that must restore focus after the smooth scroll completes
+- Nested scroll surfaces should opt out with `data-lenis-prevent` instead of enabling Lenis `allowNestedScroll` globally
+- `SmoothScroll` respects `prefers-reduced-motion` — if reduced motion is preferred, Lenis is not initialized and the site falls back to native browser scrolling
 - Long-form marketing routes (`/manifesto`, `/platform`, `/specs`, `/missions`, `/join`, `/give`): thin fixed `ReadingProgress` bar (`bg-primary/50`, transform `scaleX`) — hidden when reduced motion is preferred
 - **Scroll thesis** block: on narrow viewports (`max-width: 767px`), word emphasis uses **opacity only** (no blur/scale) to limit scroll-linked cost
+
+### Motion System
+
+- **Functional motion tokens:** press `120ms`, hover-off `180ms`, overlay enter `240ms`, overlay exit `160ms`, route transition `240ms`
+- **Reveal motion:** `320ms` by default, `y: 10px`, scale `0.988`, gentle cubic `cubic-bezier(0.22, 1, 0.36, 1)`
+- **Decorative motion:** only occasional float or shimmer may exceed UI timings; decorative motion must never block input or readability
+- **Route transitions:** use the browser View Transitions API only on marketing route changes, keep it to shell continuity and a fast handoff, and skip it for admin routes, hash jumps, external links, and reduced-motion users
+- **Reduced motion:** the shared provider collapses motion to near-zero duration, disables Lenis, suppresses route transitions, and removes movement-heavy flourishes while preserving opacity/state clarity
 
 ---
 
@@ -554,11 +566,12 @@ Use these descriptions when prompting or generating new UI for this site:
 - Atmospheric: "page-shell-glow — diagonal ambient glow halo as pseudo-element"
 
 ### Motion Language
-- Scroll reveals: "Fade up with gentle scale (~0.985→1), cubic easing [0.22,1,0.36,1], ~320ms default"
-- Stagger: "~0.042–0.048s between related children; keep groups small"
-- `surface-interactive`: "150ms ease-off when hover ends; 0ms on hover-in (instant lift)"
-- Hero float: "9-second gentle vertical bob (y: 0→-10→0, mirror repeat)"
+- Scroll reveals: "Fade up with gentle scale (~0.988→1), cubic easing [0.22,1,0.36,1], ~320ms default"
+- Stagger: "~0.042–0.048s between related children; keep groups small and keep delay units consistent"
+- `surface-interactive`: "180ms ease-off when hover ends; hover-in should feel immediate, never delayed"
+- Hero float: "8.6-second gentle vertical bob (y: 0→-10→0, mirror repeat) with a stronger in-out curve"
 - Nav entrance: "~360ms slide-down from -12px on mount"
+- Route transitions: "~240ms cross-route continuity only, no cinematic page choreography"
 - All motion: "Always gracefully disabled when `prefers-reduced-motion: reduce` is set"
 
 ### Reusable Prompt Fragments

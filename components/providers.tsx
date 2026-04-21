@@ -1,6 +1,7 @@
 "use client";
 
 import { ReadingProgress } from "@/components/site/reading-progress";
+import { RouteTransitionManager } from "@/components/route-transition-manager";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { UiReadyMarker } from "@/components/ui-ready-marker";
 import { ReducedMotionProvider } from "@/lib/motion";
@@ -22,6 +23,7 @@ export function Providers({ children }: { children: ReactNode }): ReactNode {
         <TooltipProvider delay={120}>
           <ReducedMotionProvider>
             <UiReadyMarker />
+            <RouteTransitionManager />
             <SmoothScroll>
               {children}
               <ReadingProgress />

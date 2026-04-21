@@ -183,7 +183,7 @@ export default function JoinPage() {
           <StaggerReveal>
             {pathways.map((pathway) => (
               <StaggerItem key={pathway.title}>
-                <Card className="surface-card surface-interactive h-full rounded-[1.85rem] transition-all duration-300 hover:border-foreground/20">
+                <Card className="surface-card surface-interactive h-full rounded-[1.85rem]">
                   <CardHeader>
                     <div className="bg-secondary text-primary flex size-11 items-center justify-center rounded-2xl shadow-sm">
                       <pathway.icon className="size-5" />
@@ -198,17 +198,27 @@ export default function JoinPage() {
                     </div>
                   </CardHeader>
                   <CardContent className="text-muted-foreground text-sm leading-7">
-                    <p>{pathway.description}</p>
-                    <div className="mt-6 border-t border-border pt-4">
-                      <Link
-                        href={pathway.link}
-                        target={!pathway.internal && pathway.link.startsWith("http") ? "_blank" : undefined}
-                        rel={!pathway.internal && pathway.link.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground transition-colors hover:text-primary"
-                      >
-                        {pathway.action}
-                        <ArrowRight className="size-3" />
-                      </Link>
+                      <p>{pathway.description}</p>
+                      <div className="mt-6 border-t border-border pt-4">
+                        {pathway.internal ? (
+                          <a
+                            href={pathway.link}
+                            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground transition-colors hover:text-primary"
+                          >
+                            {pathway.action}
+                            <ArrowRight className="size-3" />
+                          </a>
+                        ) : (
+                          <Link
+                            href={pathway.link}
+                          target={pathway.link.startsWith("http") ? "_blank" : undefined}
+                          rel={pathway.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground transition-colors hover:text-primary"
+                        >
+                          {pathway.action}
+                          <ArrowRight className="size-3" />
+                        </Link>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
@@ -228,7 +238,7 @@ export default function JoinPage() {
           <StaggerReveal>
             {values.map((value) => (
               <StaggerItem key={value.title}>
-                <Card className="surface-card surface-interactive h-full rounded-[1.8rem] transition-all duration-300 hover:border-foreground/20">
+                <Card className="surface-card surface-interactive h-full rounded-[1.8rem]">
                   <CardHeader>
                     <div className="bg-secondary text-primary flex size-11 items-center justify-center rounded-2xl shadow-sm">
                       <value.icon className="size-5" />
@@ -257,7 +267,7 @@ export default function JoinPage() {
           <StaggerReveal>
             {roles.map((role) => (
               <StaggerItem key={role.id}>
-                <Card className="surface-card surface-interactive rounded-[1.8rem] transition-all duration-300 hover:border-foreground/20">
+                <Card className="surface-card surface-interactive rounded-[1.8rem]">
                   <div className="flex flex-col items-start justify-between gap-6 p-6 md:flex-row md:items-center">
                     <div className="flex-1 space-y-3">
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">

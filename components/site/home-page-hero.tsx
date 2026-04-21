@@ -107,7 +107,7 @@ export function HomePageHero({
                     )}
                   >
                     <ArrowDownRight
-                      className="size-4 transition-transform duration-300 group-hover/cta:-rotate-45"
+                      className="size-4 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-rotate-45"
                       aria-hidden
                     />
                   </span>
@@ -134,7 +134,7 @@ export function HomePageHero({
               <div className="mt-4 flex justify-center max-lg:justify-start">
                 <Link
                   href={supportAction.href}
-                  className="text-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors"
+                  className="text-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 >
                   {supportAction.label}
                   <ArrowUpRight className="size-4" aria-hidden />

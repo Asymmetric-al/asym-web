@@ -24,22 +24,39 @@ function getReducedMotionServerSnapshot(): boolean {
 
 const ReducedMotionContext = createContext<boolean>(false);
 
+export const siteEaseEmphasized = [0.16, 1, 0.3, 1] as const;
 export const siteEase = [0.23, 1, 0.32, 1] as const;
 export const siteEaseGentle = [0.22, 1, 0.36, 1] as const;
-export const siteRevealDuration = 0.32;
+export const siteEaseExit = [0.4, 0, 1, 1] as const;
+export const siteEaseInOut = [0.77, 0, 0.175, 1] as const;
+export const siteDurations = {
+  reduced: 0.01,
+  press: 0.12,
+  hoverOff: 0.18,
+  reveal: 0.32,
+  overlayEnter: 0.24,
+  overlayExit: 0.16,
+  route: 0.24,
+  float: 8.6,
+} as const;
+export const siteRevealDuration = siteDurations.reveal;
 export const siteRevealDistance = 10;
-export const siteRevealScale = 0.985;
+export const siteRevealScale = 0.988;
 export const siteViewportMargin = "-8% 0px -10% 0px";
 export const siteFloatTransition = {
-  duration: 9,
+  duration: siteDurations.float,
   repeat: Number.POSITIVE_INFINITY,
   repeatType: "mirror" as const,
-  ease: "easeInOut" as const,
+  ease: siteEaseInOut,
 };
 export const siteHoverTransition = {
-  duration: 0.24,
+  duration: siteDurations.hoverOff,
   ease: siteEaseGentle,
 };
+
+export function normalizeMotionDelay(delay = 0): number {
+  return delay > 4 ? delay / 1000 : delay;
+}
 
 export function useReducedMotion(): boolean {
   return useContext(ReducedMotionContext);
@@ -69,17 +86,17 @@ export const fadeIn: Variants = {
 };
 
 export const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 10 },
+  hidden: { opacity: 0, y: siteRevealDistance },
   visible: { opacity: 1, y: 0 },
 };
 
 export const fadeInDown: Variants = {
-  hidden: { opacity: 0, y: -10 },
+  hidden: { opacity: 0, y: -siteRevealDistance },
   visible: { opacity: 1, y: 0 },
 };
 
 export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.95 },
+  hidden: { opacity: 0, scale: 0.96 },
   visible: { opacity: 1, scale: 1 },
 };
 
@@ -113,8 +130,8 @@ export function getReducedMotionTransition(
   delay = 0
 ): NonNullable<MotionProps["transition"]> {
   return {
-    duration: 0.01,
-    delay,
+    duration: siteDurations.reduced,
+    delay: normalizeMotionDelay(delay),
   };
 }
 
@@ -172,7 +189,7 @@ export function getRevealTransition(
 
   return {
     duration,
-    delay,
+    delay: normalizeMotionDelay(delay),
     ease: siteEaseGentle,
   };
 }
@@ -195,7 +212,7 @@ export function MotionDiv({
     ? reducedMotionVariants
     : variants;
   const activeTransition = prefersReducedMotion
-    ? { duration: 0.01 }
+    ? { duration: siteDurations.reduced }
     : defaultTransition;
 
   return (
@@ -224,7 +241,7 @@ export function MotionSection({
     ? reducedMotionVariants
     : variants;
   const activeTransition = prefersReducedMotion
-    ? { duration: 0.01 }
+    ? { duration: siteDurations.reduced }
     : defaultTransition;
 
   return (

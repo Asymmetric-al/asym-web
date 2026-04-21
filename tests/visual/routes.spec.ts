@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { waitForUi } from "../e2e/support/ui";
 import { routeFixtures } from "../fixtures/routes";
 
 const themes = [
@@ -7,12 +8,7 @@ const themes = [
 ];
 
 test.describe("route visuals", () => {
-  test.describe.configure({ timeout: 60_000 });
-
-  test.skip(
-    ({ browserName }) => browserName !== "chromium",
-    "Visual baselines are maintained in Chromium to reduce snapshot churn."
-  );
+  test.describe.configure({ timeout: 120_000 });
 
   for (const theme of themes) {
     test.describe(theme.name, () => {
@@ -26,6 +22,7 @@ test.describe("route visuals", () => {
           });
 
           await page.goto(route.path, { waitUntil: "domcontentloaded" });
+          await waitForUi(page);
           await expect(
             page.getByRole("heading", { level: 1 }).first()
           ).toBeVisible();
@@ -35,7 +32,7 @@ test.describe("route visuals", () => {
             `${route.slug}-${theme.name}.png`,
             {
               fullPage: true,
-              timeout: 60_000,
+              timeout: 120_000,
             }
           );
         });

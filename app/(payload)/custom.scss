@@ -1,1 +1,335 @@
-// Custom Payload admin overrides go here
+@layer payload-default {
+  .template-default,
+  .login {
+    --asym-admin-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --asym-admin-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --asym-admin-duration-fast: 160ms;
+    --asym-admin-duration-medium: 220ms;
+    --asym-admin-radius-panel: 28px;
+  }
+
+  .template-default {
+    background:
+      radial-gradient(circle at top right, color-mix(in srgb, var(--theme-success-500) 10%, transparent) 0%, transparent 32%),
+      radial-gradient(circle at bottom left, color-mix(in srgb, var(--theme-elevation-500) 10%, transparent) 0%, transparent 28%),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--theme-elevation-0) 94%, white 6%) 0%,
+        var(--theme-bg) 100%
+      );
+  }
+
+  .template-default__wrap,
+  .nav__wrap,
+  .app-header__content,
+  .card,
+  .btn,
+  .asym-admin-link-card,
+  .asym-admin-chip {
+    transition-duration: var(--asym-admin-duration-medium);
+    transition-timing-function: var(--asym-admin-ease);
+  }
+
+  .template-default__wrap {
+    backdrop-filter: blur(18px);
+  }
+
+  .nav__wrap {
+    background: color-mix(in srgb, var(--theme-elevation-0) 88%, transparent);
+    border-right: 1px solid color-mix(in srgb, var(--theme-border-color) 82%, transparent);
+    backdrop-filter: blur(16px);
+  }
+
+  .app-header__content {
+    background: color-mix(in srgb, var(--theme-elevation-0) 72%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--theme-border-color) 82%, transparent);
+    backdrop-filter: blur(18px);
+  }
+
+  .card {
+    border-radius: 22px;
+  }
+
+  .asym-admin-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--theme-text);
+    text-decoration: none;
+
+    &--icon {
+      gap: 0;
+    }
+
+    &__mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      width: 2.7rem;
+      height: 2.7rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--theme-border-color) 82%, transparent);
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--theme-elevation-0) 88%, white 12%) 0%, color-mix(in srgb, var(--theme-elevation-100) 88%, transparent) 100%);
+      box-shadow: 0 20px 45px -30px color-mix(in srgb, var(--theme-success-500) 45%, transparent);
+      transition-property: transform, border-color, box-shadow, background;
+    }
+
+    &__mark-line {
+      display: block;
+      width: 0.22rem;
+      border-radius: 999px;
+
+      &--primary {
+        height: 1rem;
+        background: color-mix(in srgb, var(--theme-success-500) 68%, var(--theme-text));
+        transform: rotate(18deg);
+      }
+
+      &--secondary {
+        height: 0.7rem;
+        background: color-mix(in srgb, var(--theme-elevation-500) 64%, var(--theme-text));
+        transform: rotate(-18deg);
+      }
+    }
+
+    &__copy {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    &__eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--theme-text) 62%, transparent);
+    }
+
+    &__wordmark {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+
+    &:hover .asym-admin-brand__mark {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--theme-text) 22%, var(--theme-border-color));
+      box-shadow: 0 24px 55px -34px color-mix(in srgb, var(--theme-success-500) 54%, transparent);
+    }
+  }
+
+  .login__brand {
+    margin-bottom: 1.25rem;
+  }
+
+  .asym-admin-shell-note,
+  .asym-admin-login-intro,
+  .asym-admin-dashboard-overview,
+  .asym-admin-panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--theme-border-color) 84%, transparent);
+    border-radius: var(--asym-admin-radius-panel);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--theme-elevation-0) 90%, white 10%) 0%, color-mix(in srgb, var(--theme-elevation-50) 94%, transparent) 100%);
+    box-shadow: 0 26px 70px -52px rgba(17, 24, 39, 0.42);
+  }
+
+  .asym-admin-shell-note {
+    margin: 0 var(--gutter-h);
+    margin-top: calc(var(--base) * 0.75);
+
+    &__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      padding: 0.85rem 1rem;
+    }
+
+    &__eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--theme-success-500) 70%, var(--theme-text));
+    }
+
+    &__copy {
+      color: color-mix(in srgb, var(--theme-text) 76%, transparent);
+      font-size: 0.92rem;
+    }
+  }
+
+  .asym-admin-login-intro,
+  .asym-admin-dashboard-overview,
+  .asym-admin-panel {
+    padding: 1.25rem;
+  }
+
+  .asym-admin-login-intro {
+    margin-bottom: 1rem;
+  }
+
+  .asym-admin-dashboard-overview {
+    margin-bottom: 1rem;
+
+    &__header {
+      display: grid;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+  }
+
+  .asym-admin-dashboard-view {
+    display: grid;
+    gap: 1rem;
+
+    &__grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    }
+  }
+
+  .asym-admin-kicker {
+    margin: 0 0 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--theme-success-500) 68%, var(--theme-text));
+  }
+
+  .asym-admin-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 2vw, 2.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+
+    &--compact {
+      font-size: clamp(1.25rem, 1.8vw, 1.8rem);
+    }
+  }
+
+  .asym-admin-copy {
+    margin: 0.85rem 0 0;
+    max-width: 64ch;
+    color: color-mix(in srgb, var(--theme-text) 76%, transparent);
+    line-height: 1.6;
+  }
+
+  .asym-admin-list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    &__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      color: color-mix(in srgb, var(--theme-text) 78%, transparent);
+      line-height: 1.5;
+    }
+
+    &__dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 999px;
+      margin-top: 0.45rem;
+      flex: 0 0 auto;
+      background: color-mix(in srgb, var(--theme-success-500) 76%, var(--theme-text));
+      box-shadow: 0 0 0 0.22rem color-mix(in srgb, var(--theme-success-500) 14%, transparent);
+    }
+  }
+
+  .asym-admin-panel--hero {
+    min-height: 100%;
+  }
+
+  .asym-admin-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+
+  .asym-admin-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--theme-border-color) 82%, transparent);
+    background: color-mix(in srgb, var(--theme-elevation-50) 84%, white 16%);
+    padding: 0.4rem 0.7rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--theme-text) 72%, transparent);
+    transition-property: border-color, background-color, color, transform;
+  }
+
+  .asym-admin-link-list {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.95rem;
+  }
+
+  .asym-admin-link-card {
+    display: grid;
+    gap: 0.35rem;
+    border-radius: 22px;
+    border: 1px solid color-mix(in srgb, var(--theme-border-color) 84%, transparent);
+    background: color-mix(in srgb, var(--theme-elevation-50) 84%, white 16%);
+    padding: 0.95rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    transition-property: transform, border-color, background-color, box-shadow, color;
+
+    &__title {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    &__copy {
+      color: color-mix(in srgb, var(--theme-text) 72%, transparent);
+      line-height: 1.5;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--theme-text) 18%, var(--theme-border-color));
+      background: color-mix(in srgb, var(--theme-elevation-100) 82%, white 18%);
+      box-shadow: 0 22px 48px -38px rgba(17, 24, 39, 0.4);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .asym-admin-dashboard-view__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .template-default__wrap,
+    .nav__wrap,
+    .app-header__content,
+    .card,
+    .btn,
+    .asym-admin-brand__mark,
+    .asym-admin-chip,
+    .asym-admin-link-card {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+    }
+
+    .asym-admin-brand:hover .asym-admin-brand__mark,
+    .asym-admin-link-card:hover {
+      transform: none;
+    }
+  }
+}

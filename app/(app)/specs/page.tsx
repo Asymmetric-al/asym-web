@@ -196,7 +196,7 @@ export default function SpecsPage() {
           <StaggerReveal>
             {layers.map((item) => (
               <StaggerItem key={item.title}>
-                <Card className="surface-card surface-interactive h-full rounded-[1.8rem] transition-all duration-300 hover:border-foreground/20">
+                <Card className="surface-card surface-interactive h-full rounded-[1.8rem]">
                   <CardHeader>
                     <div className="bg-secondary text-primary flex size-11 items-center justify-center rounded-2xl shadow-sm">
                       <item.icon className="size-5" />
@@ -214,12 +214,12 @@ export default function SpecsPage() {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/tag inline-flex items-center overflow-hidden rounded-full border border-border bg-secondary/50 px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground transition-all duration-300 hover:border-foreground/20 hover:bg-secondary hover:text-foreground"
+                          className="group/tag inline-flex items-center overflow-hidden rounded-full border border-border bg-secondary/50 px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground transition-[border-color,background-color,color,box-shadow] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/20 hover:bg-secondary hover:text-foreground"
                         >
-                          <span className="transition-transform duration-300 group-hover/tag:-translate-x-0.5">
+                          <span className="transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tag:-translate-x-0.5">
                             {link.label}
                           </span>
-                          <ArrowUpRight className="-mr-3 ml-0 size-3 -translate-x-2 opacity-0 transition-all duration-300 group-hover/tag:mr-0 group-hover/tag:ml-1 group-hover/tag:translate-x-0 group-hover/tag:opacity-100" />
+                          <ArrowUpRight className="-mr-3 ml-0 size-3 -translate-x-2 opacity-0 transition-[margin,transform,opacity] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tag:mr-0 group-hover/tag:ml-1 group-hover/tag:translate-x-0 group-hover/tag:opacity-100" />
                         </Link>
                       ))}
                     </div>
@@ -241,7 +241,7 @@ export default function SpecsPage() {
           <StaggerReveal>
             {targets.map((item) => (
               <StaggerItem key={item.label}>
-                <Card className="surface-card surface-interactive rounded-[1.7rem] border-border hover:border-foreground/20 transition-colors">
+                <Card className="surface-card surface-interactive rounded-[1.7rem] border-border">
                   <CardHeader>
                     <p className="text-primary/70 font-mono text-[0.72rem] tracking-[0.28em] uppercase">
                       {item.label}

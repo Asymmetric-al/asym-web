@@ -140,7 +140,24 @@ Open [http://localhost:3000](http://localhost:3000). The dev server uses Turbopa
 
 Copy `.env.example` → `.env.local` for local secrets.
 
+For local development, keep `NEXT_PUBLIC_SITE_URL=http://localhost:3000` in
+`.env.local`. Set it to your deployed origin only in hosted environments.
+
 **Component installs:** React Bits Pro and Shadcnblocks CLI use license/API keys in `.env.local` (see `components.json` and `AGENTS.md`); they are not required to run the site.
+
+### Agent skills for this repo
+
+This repo includes project-local agent skills in `.agents/skills/` so Codex and compatible agents can use the same guidance across machines and sessions.
+
+- Most checked-in skills are versioned through `skills-lock.json` and can be refreshed with the Skills CLI.
+- `emil-design-engineering` is also vendored directly in `.agents/skills/emil-design-engineering` so the design-engineering guidance is available even when a machine has not installed the global Codex skill yet.
+- The global Codex install, when present, lives under `$CODEX_HOME/skills/emil-design-engineering`. It is helpful for your local machine, but the repo copy is the portable source used for collaboration.
+
+To update `emil-design-engineering` over time:
+
+1. Re-run the upstream activation/install command so your global Codex copy is current.
+2. Copy the refreshed files from `$CODEX_HOME/skills/emil-design-engineering` into `.agents/skills/emil-design-engineering`.
+3. Review the diff, then commit the updated repo-local skill so the whole team gets the same version.
 
 ## Scripts
 
@@ -203,6 +220,7 @@ This project is open source as part of Asym's commitment to tenant sovereignty a
 - Keep **`lib/config.ts`** and the **`lib/content`** adapter as the configuration seam for globals and nav until Phase 2
 - Run **`npm run lint`** and **`npm run typecheck`** (or `bun run …`) before submitting a PR; add Playwright / Vitest when you touch flows they cover
 - Preserve server/client component boundaries — avoid broad refactors to client components without a clear reason
+- If you refresh vendored agent skills such as `.agents/skills/emil-design-engineering`, commit those changes together with any workflow or documentation updates that depend on them
 
 ## Deployment
 

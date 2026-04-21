@@ -1,28 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
-
-const port = 3001;
-const baseURL = `http://127.0.0.1:${port}`;
+import { desktopChromiumProject, sharedConfig } from "./playwright.shared";
 
 export default defineConfig({
-  testDir: "./tests",
-  fullyParallel: true,
-  forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 2 : 0,
-  reporter: [
-    ["list"],
-    ["html", { open: "never", outputFolder: "playwright-report" }],
-  ],
-  use: {
-    baseURL,
-    trace: "on-first-retry",
-    screenshot: "only-on-failure",
-    video: "retain-on-failure",
-  },
+  ...sharedConfig,
+  testIgnore: ["**/visual/**"],
   projects: [
-    {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
-    },
+    desktopChromiumProject,
     {
       name: "firefox",
       use: { ...devices["Desktop Firefox"] },
@@ -40,10 +23,4 @@ export default defineConfig({
       use: { ...devices["iPhone 14"] },
     },
   ],
-  webServer: {
-    command: `npm run build && npx next start -H 127.0.0.1 -p ${port}`,
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
 });
